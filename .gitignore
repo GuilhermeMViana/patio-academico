@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.data/
+.env
+.env.*
+!.env.example
+*.sqlite*
+test-results/
+playwright-report/
+coverage/
+.DS_Store
+*.log
+
+# Configurações de desenvolvimento e credenciais locais
+.idea/
+.vscode/
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+*.tsbuildinfo
