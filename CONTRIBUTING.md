@@ -51,7 +51,11 @@ git push -u origin HEAD
 gh pr create --base dev --title "feat(turmas): filtra turmas por turno"
 ```
 
-O hook `commit-msg` valida o título de cada commit. O hook `pre-push` recusa atualizações e exclusões diretas de `main` e `dev` já existentes em `origin`. São controles locais. Clones sem os hooks podem enviar alterações diretamente ao servidor. No GitHub, o [workflow de entrega](.github/workflows/entrega.yml) confere o fluxo das branches, o título do pull request e as mensagens dos commits sem merge. Ele executa a compilação, os testes e uma implantação descartável. Para revisar o histórico local, use `node .github/scripts/conventions.mjs --history`.
+O hook `commit-msg` valida o título de cada commit. O hook `pre-push` recusa atualizações e exclusões diretas de `main` e `dev` já existentes em `origin`. Esses controles locais antecipam as verificações do servidor.
+
+O GitHub protege `main` e `dev`, inclusive para administradores. Para integrar uma alteração, abra um pull request, mantenha a branch atualizada com o destino e aguarde o sucesso do check `verify`. A aprovação de outra pessoa é opcional. Push direto, push forçado e exclusão das duas branches estão bloqueados, mesmo sem os hooks.
+
+O [workflow de entrega](.github/workflows/entrega.yml) confere o fluxo das branches, o título do pull request e as mensagens dos commits sem merge. Ele executa a compilação, os testes e uma implantação descartável. Para revisar o histórico local, use `node .github/scripts/conventions.mjs --history`.
 
 Para integrar uma branch curta em `dev`, prefira *squash* com o título do pull request. Para promover `dev` a `main` e sincronizar as duas branches, use um *merge commit* para preservar a ancestralidade. Se fizer um merge local, informe um título convencional, por exemplo `chore(release): integra a versão 1.2.0`.
 
