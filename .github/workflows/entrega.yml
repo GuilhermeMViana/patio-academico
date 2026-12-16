@@ -4,7 +4,7 @@ on:
     branches: [dev, main]
     types: [opened, synchronize, reopened, edited, ready_for_review]
   push:
-    branches: [dev, main]
+    branches: [dev, main, docs/checklist-aceitacao]
     tags: ['v*']
   workflow_dispatch:
 
