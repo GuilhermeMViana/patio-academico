@@ -8,14 +8,14 @@ A interface em React consome um gateway Fastify. Quatro microsserviços em TypeS
 
 **FIAP MBA · Software Engineering Development · Trabalho 2**
 
-[Arquitetura e decisões](docs/arquitetura.md) · [Deploy e operação](docs/deploy.md) · [Rubrica e roteiro da demonstração](docs/demonstracao.md) · [Tela no celular](docs/celular.png) · [Como contribuir](CONTRIBUTING.md)
+[Arquitetura e decisões](docs/arquitetura.md) · [Deploy e operação](docs/deploy.md) · [Rubrica e roteiro da demonstração](docs/demonstracao.md) · [Checklist de aceitação](docs/checklist-aceitacao.md) · [Tela no celular](docs/celular.png) · [Como contribuir](CONTRIBUTING.md)
 
 ![Visão geral com dados fictícios de demonstração](docs/painel.png)
 
 ## Obter o projeto
 
 ```sh
-git clone git@github.com:GuilhermeMViana/patio-academico.git
+git clone https://github.com/GuilhermeMViana/patio-academico.git
 cd patio-academico
 git config --local core.hooksPath .githooks
 ```
