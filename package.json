@@ -1,0 +1,47 @@
+{
+  "name": "patio-academico",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.server.json && vite build web",
+    "check": "tsc --noEmit",
+    "start": "node dist/scripts/start.js",
+    "dev": "npm run build && npm start",
+    "seed": "node dist/scripts/seed.js",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "tsx --test tests/unit/*.test.ts",
+    "test:integration": "tsx --test tests/integration/*.test.ts",
+    "test:ui": "playwright test",
+    "verify": "npm run check && npm run build && npm test && npm run test:ui",
+    "smoke": "node dist/scripts/smoke.js",
+    "format": "prettier --write src scripts web tests playwright.config.ts",
+    "format:check": "prettier --check src scripts web tests playwright.config.ts"
+  },
+  "dependencies": {
+    "@fastify/static": "^10.1.12",
+    "@fastify/swagger": "^9.5.0",
+    "@fastify/swagger-ui": "^6.1.5",
+    "fastify": "^5.6.0",
+    "fastify-type-provider-zod": "^6.0.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.6",
+    "@fontsource-variable/manrope": "^5.2.6",
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "lucide-react": "^0.544.0",
+    "prettier": "^3.10.3",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.5"
+  }
+}
