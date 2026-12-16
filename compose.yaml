@@ -1,0 +1,85 @@
+name: patio
+x-config: &config
+  ALUNOS_URL: http://alunos:8081
+  CURSOS_URL: http://cursos:8082
+  TURMAS_URL: http://turmas:8083
+  MATRICULAS_URL: http://matriculas:8084
+  EVENTOS_URL: http://eventos:8085
+  RECEPTOR_URL: http://receptor:8086
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+x-runtime: &runtime
+  image: ${PATIO_IMAGE:-patio:local}
+  pull_policy: never
+  init: true
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  healthcheck:
+    test: ["CMD","node","dist/scripts/health.js"]
+    interval: 10s
+    timeout: 4s
+    retries: 5
+    start_period: 8s
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "3"
+services:
+  gateway:
+    <<: *runtime
+    build: .
+    environment:
+      <<: *config
+      SERVICE: gateway
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    ports: ["127.0.0.1:${PATIO_PORT:-8080}:8080"]
+    depends_on:
+      alunos: {condition: service_healthy}
+      cursos: {condition: service_healthy}
+      turmas: {condition: service_healthy}
+      matriculas: {condition: service_healthy}
+      eventos: {condition: service_healthy}
+  alunos:
+    <<: *runtime
+    environment: {<<: *config, SERVICE: alunos}
+    volumes: [alunos:/data]
+  cursos:
+    <<: *runtime
+    environment: {<<: *config, SERVICE: cursos}
+    volumes: [cursos:/data]
+  turmas:
+    <<: *runtime
+    environment: {<<: *config, SERVICE: turmas}
+    volumes: [turmas:/data]
+  matriculas:
+    <<: *runtime
+    environment: {<<: *config, SERVICE: matriculas}
+    volumes: [matriculas:/data]
+  eventos:
+    <<: *runtime
+    environment:
+      <<: *config
+      SERVICE: eventos
+      WEBHOOK_URL: ${WEBHOOK_URL-http://receptor:8086/webhook}
+    volumes: [eventos:/data]
+  receptor:
+    <<: *runtime
+    environment: {<<: *config, SERVICE: receptor}
+  seed:
+    profiles: ["demo"]
+    image: ${PATIO_IMAGE:-patio:local}
+    pull_policy: never
+    command: ["node","dist/scripts/seed.js"]
+    environment:
+      GATEWAY_URL: http://gateway:8080
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    depends_on:
+      gateway: {condition: service_healthy}
+volumes:
+  alunos:
+  cursos:
+  turmas:
+  matriculas:
+  eventos:
